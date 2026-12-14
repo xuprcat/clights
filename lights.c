@@ -4,6 +4,19 @@
 #include <unistd.h>
 #include <sys/ioctl.h>
 
+int strequal(char str1[],char str2[]){
+    int i = 0;
+    while (true) {
+	if (str1[i] == '\0' && str1[i] == '\0'){
+	    return 1;
+	}
+	else if( str1[i] != str2[i] ){
+	    return 0;
+	}
+	i++;
+    }
+}
+
 int len(char str[]){
     int i = 0;
     while (str[i] != '\0'){
@@ -12,17 +25,34 @@ int len(char str[]){
     return i;
 }
 
-int main(){
-    struct winsize w;
-    ioctl(0, TIOCGWINSZ, &w);
-    printf ("lines %d\n", w.ws_row);
-    printf ("columns %d\n", w.ws_col);
-    printf("\e[?25l"); //hide cursor
+int main(int argc,char *argv[]){
     const char colours[][8] = {"\e[0;31m","\e[0;32m"};
-    char output[100000] = "";
     int offset = 1;
     char light[] = "#  ";
+
+    for (int i = 0;i<argc;++i){
+	if (strequal(argv[i],"-h") || strequal(argv[i],"--help")){
+	   printf("clights help"); 
+	   return 0;
+	}
+	if (strequal(argv[i],"-o")){
+	    if (i + 1 == argc){
+		printf("Option %s requires an argument",argv[i]);
+		return 0;
+	    }
+	    else {
+		offset = atoi(argv[i+1]);
+	    }
+	}
+    }
+    struct winsize w;
+    ioctl(0, TIOCGWINSZ, &w);
+    //printf ("lines %d\n", w.ws_row);
+    //printf ("columns %d\n", w.ws_col);
+    printf("\e[?25l"); //hide cursor
     int lightlen = len(light);
+    char output[w.ws_row*w.ws_col*8];
+
     while(true){
 	printf("\033[2J\033[H"); //clear screen
 	output[0] = '\0';
@@ -37,6 +67,7 @@ int main(){
 	    sprintf(output,"%s\n",output);
 	}
 	printf(output);
+	//printf("random\n");
 	fflush(stdout);
 	usleep(1000000);	
     }
