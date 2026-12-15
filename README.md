@@ -1,5 +1,7 @@
 # Clights - christmas lights in your terminal
 
+![terminal display](demo.gif)
+
 Work in progress
 
 Displays random coloured characters
