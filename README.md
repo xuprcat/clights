@@ -6,6 +6,7 @@
 Work in progress
 
 Similar to programs like `cmatrix`,`asciiquarium` and `pipes.sh`
+
 Displays random coloured characters
 
 ## Compiling
