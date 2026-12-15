@@ -33,11 +33,11 @@ int main(int argc,char *argv[]){
     for (int i = 0;i<argc;++i){
 	if (strequal(argv[i],"-h") || strequal(argv[i],"--help")){
 	   printf("\
-Usage: %s [options]
-
-Options:
---help, h 	show this help screen
--o [int]	offset lights on each row by the amount
+Usage: %s [options]\n\
+\n\
+Options:\n\
+--help, h 	show this help screen\n\
+-o [int]	offset lights on each row by the amount\n\
 		   ",argv[0]); 
 	   return 0;
 	}
@@ -58,7 +58,6 @@ Options:
     printf("\e[?25l"); //hide cursor
     int lightlen = len(light);
     char output[w.ws_row*w.ws_col*8];
-
     while(true){
 	printf("\033[2J\033[H"); //clear screen
 	output[0] = '\0';
@@ -72,7 +71,7 @@ Options:
 	    }
 	    sprintf(output,"%s\n",output);
 	}
-	printf(output);
+	printf("%s",output);
 	//printf("random\n");
 	fflush(stdout);
 	usleep(1000000);	
