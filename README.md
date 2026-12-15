@@ -1,9 +1,11 @@
-# Clights - christmas lights in your terminal
+# clights - christmas lights in your terminal
 
 ![terminal display](demo.gif)
 
+
 Work in progress
 
+Similar to programs like `cmatrix`,`asciiquarium` and `pipes.sh`
 Displays random coloured characters
 
 ## Compiling
@@ -13,7 +15,7 @@ Complile with `gcc`
 
 ## Options and help
     
-    Usage: %s [options]
+    Usage: clights [options]
 
     Options:
     --help, h 	show this help screen
