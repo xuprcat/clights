@@ -3,6 +3,13 @@
 #include <time.h>
 #include <unistd.h>
 #include <sys/ioctl.h>
+#include <signal.h>
+
+static volatile int keepRunning = 1;
+
+void intHandler(int dummy) {
+    keepRunning = 0;
+}
 
 int strequal(char str1[],char str2[]){
     int i = 0;
@@ -58,7 +65,8 @@ Options:\n\
     printf("\e[?25l"); //hide cursor
     int lightlen = len(light);
     char output[w.ws_row*w.ws_col*8];
-    while(true){
+    signal(SIGINT,intHandler);
+    while(keepRunning){
 	printf("\033[2J\033[H"); //clear screen
 	output[0] = '\0';
 	//sprintf(output,"%soutput\n",output);
@@ -76,5 +84,6 @@ Options:\n\
 	fflush(stdout);
 	usleep(1000000);	
     }
+    printf("\e[?25h"); //show cursor
     return 0;
 }
