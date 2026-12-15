@@ -62,7 +62,7 @@ Options:
     while(true){
 	printf("\033[2J\033[H"); //clear screen
 	output[0] = '\0';
-	sprintf(output,"%soutput\n",output);
+	//sprintf(output,"%soutput\n",output);
 	for (int y = 0;(y+1)<w.ws_row;++y){
 	    for (int i = 0; i <= (offset*y)%lightlen; ++i) {
 	        sprintf(output,"%s ",output);
