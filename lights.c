@@ -32,7 +32,13 @@ int main(int argc,char *argv[]){
 
     for (int i = 0;i<argc;++i){
 	if (strequal(argv[i],"-h") || strequal(argv[i],"--help")){
-	   printf("clights help"); 
+	   printf("\
+Usage: %s [options]
+
+Options:
+--help, h 	show this help screen
+-o [int]	offset lights on each row by the amount
+		   ",argv[0]); 
 	   return 0;
 	}
 	if (strequal(argv[i],"-o")){
