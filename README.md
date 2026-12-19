@@ -12,7 +12,7 @@ Displays random coloured characters
 ## Compiling
 Complile with `gcc`
 
-    gcc lights.c -o clights
+    gcc clights.c -o clights
 
 ## Options and help
     
