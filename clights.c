@@ -35,7 +35,7 @@ int len(char str[]){
 int main(int argc,char *argv[]){
     const char colours[][8] = {"\e[0;31m","\e[0;32m"};
     int offset = 1;
-    char light[] = "#  ";
+    char lightchar = '#';
 
     for (int i = 0;i<argc;++i){
 	if (strequal(argv[i],"-h") || strequal(argv[i],"--help")){
@@ -45,6 +45,7 @@ Usage: %s [options]\n\
 Options:\n\
 --help, h 	show this help screen\n\
 -o [int]	offset lights on each row by the amount\n\
+-c [char]	character for lights, default '#'\n\
 		   ",argv[0]); 
 	   return 0;
 	}
@@ -57,12 +58,23 @@ Options:\n\
 		offset = atoi(argv[i+1]);
 	    }
 	}
+	if (strequal(argv[i],"-c")){
+	    if (i + 1 == argc){
+		printf("Option %s requires an argument",argv[i]);
+		return 0;
+	    }
+	    else {
+		lightchar = argv[i+1][0];
+	    }
+	}
     }
     struct winsize w;
     ioctl(0, TIOCGWINSZ, &w);
     //printf ("lines %d\n", w.ws_row);
     //printf ("columns %d\n", w.ws_col);
     printf("\e[?25l"); //hide cursor
+    char light[16];
+    sprintf(light,"%c  ",lightchar);
     int lightlen = len(light);
     char output[w.ws_row*w.ws_col*8];
     signal(SIGINT,intHandler);
