@@ -17,6 +17,9 @@ Complile with `gcc`
 ## Options and help
     
     Usage: clights [options]
-
     Options:
     --help, h 	show this help screen
+    -o [int]	offset lights on each row by the amount
+    -c [char]	character for lights, default '#'
+        Usage: clights [options]
+
